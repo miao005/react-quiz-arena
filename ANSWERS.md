@@ -22,8 +22,12 @@ Actually: The score went to 0 / 120. The HTML option turned red, the correct opt
 P5:P5: B, because state updates are asynchronous. When dispatch runs, React schedules a re-render but doesn't finish drawing the Next button immediately. The next line calls nextRef.current.focus(), but at that exact moment, nextRef.current is still null because the button hasn't been mounted yet. Calling focus() on null throws a TypeError in the console. The Next button still appears because the dispatch succeeded.
 Actually: I clicked an option. The Next button appeared, but it wasn't focused. The console showed a red error: "Cannot read properties of null (reading 'focus')".
 
-P6:
-P7:
+P6: B, because when the status changes to finished, App stops rendering the <Timer> component. React unmounts it, which triggers the useEffect cleanup function, running clearInterval and stopping the timer.
+Actually: When I answered the final question, the timer disappeared from the screen and the intervals stopped completely, confirming that unmounting the Timer component triggered the cleanup function.
+
+P7: B, because StrictMode double-invokes the effect in development. Because the cleanup function was removed, the first interval is never cleared. When the effect runs the second time, a second interval starts. Both intervals dispatch 'tick' every second, so the timer counts down twice as fast (2 seconds per real second).
+Actually: I watched the timer count down, and it dropped by 2 seconds for every 1 real second. 
+
 P8:
 P9:
 P10:
