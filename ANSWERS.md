@@ -40,7 +40,9 @@ Actually: The page went completely blank, and the Console showed a red "Uncaught
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
+Bug 1: I saw a blank page and the Console showed a "Too many re-renders" error. This happened because onClick={giveBonus()} called the function immediately during render, causing an infinite loop. I fixed it by removing the parentheses so it passes the function reference instead: onClick={giveBonus}.
+
+
 Bug 2:
 Bug 3:
 Bug 4:
