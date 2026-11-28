@@ -34,7 +34,8 @@ Actually: Adding a score in one component updated its own view, but the other co
 P9: C, because typing "Ana" triggers 3 state updates (one for each letter). Each state update causes FinishScreen and its child Leaderboard to re-render. Since StrictMode double-renders components in development, each keystroke produces 2 logs. 3 keystrokes × 2 renders = 6 times.
 Actually: I cleared the console and typed "Ana" (3 keystrokes), and exactly 6 "sorting" logs appeared.
 
-P10:
+P10:P10: B, because <Header /> was moved outside the <SettingsContext> provider. When Header calls useContext, it receives the default value from createContext (which is null). When it tries to read the `difficulty` property from null, it throws a TypeError and crashes the React render tree, resulting in a blank page.
+Actually: The page went completely blank, and the Console showed a red "Uncaught TypeError: Cannot read properties of null (reading 'difficulty')".
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
