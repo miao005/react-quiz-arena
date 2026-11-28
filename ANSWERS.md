@@ -43,7 +43,9 @@ For each bug: what you saw, why it happened, and how you fixed it.
 Bug 1: I saw a blank page and the Console showed a "Too many re-renders" error. This happened because onClick={giveBonus()} called the function immediately during render, causing an infinite loop. I fixed it by removing the parentheses so it passes the function reference instead: onClick={giveBonus}.
 
 
-Bug 2:
+Bug 2: The name box lost focus after typing every single letter. This happened because NameField was defined inside PlayerCard, so every re-render created a brand new component and React destroyed the old input. I fixed it by moving NameField outside PlayerCard and passing name and setName as props.
+
+
 Bug 3:
 Bug 4:
 Bug 5:

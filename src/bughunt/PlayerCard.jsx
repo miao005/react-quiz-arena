@@ -1,29 +1,30 @@
 import { useState } from 'react'
 
+// Bug 2 fixed: NameField is now outside PlayerCard
+function NameField({ name, setName }) {
+  return (
+    <input
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+      placeholder="Type your player name"
+      className="w-full rounded-lg border border-stone-300 px-3 py-2"
+    />
+  )
+}
+
 function PlayerCard() {
   const [name, setName] = useState('')
   const [xp, setXp] = useState(0)
   const [badges, setBadges] = useState([])
 
-  function NameField() {
-    return (
-      <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Type your player name"
-        className="w-full rounded-lg border border-stone-300 px-3 py-2"
-      />
-    )
-  }
-
   function giveBonus() {
     for (let i = 0; i < 5; i++) {
-      setXp(xp + 1)
+      setXp(xp + 1) // Bug 3 is still here
     }
   }
 
   function addBadge() {
-    badges.push('Badge ' + (badges.length + 1))
+    badges.push('Badge ' + (badges.length + 1)) // Bug 4 is still here
     setBadges(badges)
   }
 
@@ -35,14 +36,17 @@ function PlayerCard() {
       <p className="mb-2 text-sm font-bold uppercase tracking-wide text-amber-800">
         Bug hunt · Player card
       </p>
-      <NameField />
+      
+      {/* Bug 2 fixed: passing name and setName as props */}
+      <NameField name={name} setName={setName} />
+      
       <p className="mt-3 text-lg">
         <b>{shownName}</b> · {xp} XP
       </p>
       <div className="mt-3 flex gap-2">
         <button
           type="button"
-          onClick={giveBonus}
+          onClick={giveBonus} // Bug 1 fixed
           className="cursor-pointer rounded-lg bg-amber-500 px-3 py-1 font-semibold text-white"
         >
           Bonus +5 XP
@@ -55,7 +59,7 @@ function PlayerCard() {
           Earn a badge
         </button>
       </div>
-      {badges.length && (
+      {badges.length && ( // Bug 5 is still here
         <ul className="mt-3 flex flex-wrap gap-2">
           {badges.map((b) => (
             <li key={b} className="rounded-full bg-white px-3 py-1 text-sm">
