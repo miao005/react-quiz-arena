@@ -28,7 +28,9 @@ Actually: When I answered the final question, the timer disappeared from the scr
 P7: B, because StrictMode double-invokes the effect in development. Because the cleanup function was removed, the first interval is never cleared. When the effect runs the second time, a second interval starts. Both intervals dispatch 'tick' every second, so the timer counts down twice as fast (2 seconds per real second).
 Actually: I watched the timer count down, and it dropped by 2 seconds for every 1 real second. 
 
-P8:
+P8: B, because useLocalStorage is a custom hook, and each component that calls it gets its own isolated state via useState. Updating the state in one component does not automatically notify or update the state in the other component.
+Actually: Adding a score in one component updated its own view, but the other component's view stayed exactly the same. The second component only showed the new score after I refreshed the page.
+
 P9:
 P10:
 

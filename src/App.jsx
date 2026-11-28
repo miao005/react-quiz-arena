@@ -7,10 +7,16 @@ import Question from './components/Question.jsx'
 import Progress from './components/Progress.jsx'
 import FinishScreen from './components/FinishScreen.jsx'
 import Timer from './components/Timer.jsx'
+import { useLocalStorage } from './useLocalStorage.js'
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
  const { questions, status, index, answer, points, secondsLeft } = state
+ const [scores, setScores] = useLocalStorage('leaderboard', [])
+ 
+  function handleSave(name, points) {
+    setScores([...scores, { id: Date.now(), name, points }])
+  }
 
   useEffect(() => {
     let ignore = false
@@ -40,7 +46,11 @@ function App() {
         {status === 'loading' && <Message text="Loading questions..." />}
         {status === 'error' && <Message text="Could not load the questions." />}
         {status === 'ready' && (
-          <StartScreen count={questions.length} dispatch={dispatch} />
+          <StartScreen
+            count={questions.length}
+            scores={scores}
+            dispatch={dispatch}
+          />
         )}
         {status === 'active' && (
           <>
@@ -64,6 +74,8 @@ function App() {
             points={points}
             maxPoints={questions.length * 10}
             timeUp={secondsLeft === 0}
+            scores={scores}
+            onSave={handleSave}
             dispatch={dispatch}
           />
         )}
