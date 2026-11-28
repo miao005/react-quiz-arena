@@ -1,11 +1,18 @@
-
 export const initialState = {
   questions: [],
-  status: 'loading', // loading, error, ready, active, finished
+  status: 'loading', 
   index: 0,
-  answer: null,
-  points: 0,
-  secondsLeft: 0,
+  isFiftyFiftyUsed: false,
+  hiddenOptions: [],
+}
+
+export function shuffle(array) {
+  const copy = [...array]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
 }
 
 export function quizReducer(state, action) {
@@ -15,32 +22,29 @@ export function quizReducer(state, action) {
     case 'failed':
       return { ...state, status: 'error' }
     case 'start':
-      return {
-        ...state,
-        status: 'active',
-        index: 0,
-        answer: null,
-        points: 0,
-        secondsLeft: state.questions.length * action.secondsPerQuestion,
+      return { 
+        ...state, 
+        status: 'active', 
+        index: 0, 
+        questions: action.questions,
+        isFiftyFiftyUsed: false,
+        hiddenOptions: []
       }
-    case 'answer': {
-      const question = state.questions[state.index]
-      let points = state.points
-      if (action.option === question.answer) points = points + 10
-     return { ...state, answer: action.option, points }
-    }
+    case 'answer':
+      return { ...state, answer: action.option }
+    case 'fifty-fifty':
+      return { ...state, isFiftyFiftyUsed: true, hiddenOptions: action.hidden }
     case 'next':
-      if (state.index + 1 === state.questions.length) {
-        return { ...state, status: 'finished' }
+      return { 
+        ...state, 
+        index: state.index + 1, 
+        answer: null, 
+        hiddenOptions: [] 
       }
-      return { ...state, index: state.index + 1, answer: null }
     case 'tick':
-      if (state.secondsLeft <= 1) {
-        return { ...state, secondsLeft: 0, status: 'finished' }
-      }
-      return { ...state, secondsLeft: state.secondsLeft - 1 }
-    case 'restart':
-      return { ...state, status: 'ready' }
+      return { ...state, secondsLeft: Math.max(state.secondsLeft - 1, 0) }
+    case 'finish':
+      return { ...state, status: 'finished' }
     default:
       throw new Error('Unknown action: ' + action.type)
   }

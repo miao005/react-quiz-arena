@@ -13,7 +13,7 @@ import PlayerCard from './bughunt/PlayerCard.jsx'
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
-  const { questions, status, index, answer, points, secondsLeft } = state
+  const { questions, status, index, answer, points, secondsLeft, isFiftyFiftyUsed, hiddenOptions } = state
   const [scores, setScores] = useLocalStorage('leaderboard', [])
   const [difficulty, setDifficulty] = useLocalStorage('difficulty', 'normal')
 
@@ -36,24 +36,26 @@ function App() {
       }
     }
 
-    useEffect(() => {
-    function handleKeyDown(e) {
-      if (status !== 'active' || answer !== null) return
-
-      if (['1', '2', '3', '4'].includes(e.key)) {
-        dispatch({ type: 'answer', option: parseInt(e.key) - 1 })
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [status, answer, dispatch])
-
     load()
     return () => {
       ignore = true
     }
   }, [])
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (status !== 'active' || answer !== null) return
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const optionIndex = parseInt(e.key) - 1
+        if (hiddenOptions.includes(optionIndex)) return
+        dispatch({ type: 'answer', option: optionIndex })
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [status, answer, dispatch, hiddenOptions])
 
   return (
     <SettingsContext value={{ difficulty, setDifficulty }}>
@@ -70,6 +72,7 @@ function App() {
               count={questions.length}
               scores={scores}
               dispatch={dispatch}
+              questions={questions}
             />
           )}
           {status === 'active' && (
@@ -86,6 +89,8 @@ function App() {
                 answer={answer}
                 isLast={index === questions.length - 1}
                 dispatch={dispatch}
+                isFiftyFiftyUsed={isFiftyFiftyUsed}
+                hiddenOptions={hiddenOptions}
               />
             </>
           )}

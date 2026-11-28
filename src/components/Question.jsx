@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { shuffle } from '../quizReducer.js'
 
 function optionClass(i, answer, correct) {
   if (answer === null)
@@ -7,16 +7,18 @@ function optionClass(i, answer, correct) {
   if (i === answer) return 'border-red-500 bg-red-50'
   return 'border-stone-200 opacity-50'
 }
- 
-function Question({ question, answer, isLast, dispatch }) {
-  const nextRef = useRef(null)
- 
-  useEffect(() => {
-    if (answer !== null) nextRef.current.focus()
-  }, [answer])
- 
-  let nextLabel = 'Next'
-  if (isLast) nextLabel = 'Finish'
+
+function Question({ question, answer, dispatch, isFiftyFiftyUsed, hiddenOptions }) {
+  
+  function handleFiftyFifty() {
+    const wrongIndices = question.options
+      .map((_, i) => i)
+      .filter((i) => i !== question.answer)
+    
+    const shuffled = shuffle(wrongIndices)
+    dispatch({ type: 'fifty-fifty', hidden: shuffled.slice(0, 2) })
+  }
+
   return (
     <div className="rounded-xl bg-white p-6 shadow">
       <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-[#8B1C2C]">
@@ -24,32 +26,37 @@ function Question({ question, answer, isLast, dispatch }) {
       </p>
       <h2 className="mb-5 text-xl font-semibold">{question.question}</h2>
       <div className="flex flex-col gap-3">
-                {question.options.map((option, i) => (
-          <button
-            key={option}
-            type="button"
-            disabled={answer !== null}
-            onClick={() => dispatch({ type: 'answer', option: i })}
-            className={
-              'rounded-lg border-2 px-4 py-3 text-left ' +
-              optionClass(i, answer, question.answer)
-            }
-          >
-            <span className="mr-3 font-bold text-stone-400">{i + 1}.</span>
-            {option}
-          </button>
-        ))}
-        {answer !== null && (
+        {question.options.map((option, i) => {
+          
+          if (hiddenOptions.includes(i)) return null
+
+          return (
+            <button
+              key={option}
+              type="button"
+              disabled={answer !== null}
+              onClick={() => dispatch({ type: 'answer', option: i })}
+              className={
+                'rounded-lg border-2 px-4 py-3 text-left ' +
+                optionClass(i, answer, question.answer)
+              }
+            >
+              <span className="mr-3 font-bold text-stone-400">{i + 1}.</span>
+              {option}
+            </button>
+          )
+        })}
+      </div>
+      
+      {answer === null && !isFiftyFiftyUsed && (
         <button
-          ref={nextRef}
           type="button"
-          onClick={() => dispatch({ type: 'next' })}
-          className="mt-5 w-full cursor-pointer rounded-lg bg-[#8B1C2C] py-3 font-semibold text-white hover:bg-[#6E1522]"
+          onClick={handleFiftyFifty}
+          className="mt-4 cursor-pointer rounded-lg border-2 border-stone-300 px-4 py-2 font-semibold text-stone-600 hover:bg-stone-100"
         >
-          {nextLabel}
+          Use 50/50
         </button>
       )}
-      </div>
     </div>
   )
 }
