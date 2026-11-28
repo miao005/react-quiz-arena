@@ -52,4 +52,4 @@ Bug 3: Clicking the bonus button only added 1 XP instead of 5. This is the React
 Bug 4: Badges didn't appear on screen until I clicked somewhere else. This happened because .push() mutates the existing array in place, so React saw the exact same array reference and skipped the re-render. I fixed it by creating a new array with the spread operator: setBadges([...badges, ...]).
 
 
-Bug 5:
+Bug 5: A random 0 appeared on the screen before I earned any badges. In JavaScript, 0 && anything evaluates to 0, and React renders the number 0. I fixed it by making the left side a strict boolean comparison: badges.length > 0.

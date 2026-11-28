@@ -23,7 +23,6 @@ function PlayerCard() {
   }
 
   function addBadge() {
-    // Bug 4 fixed here: using spread operator to create a new array
     setBadges([...badges, 'Badge ' + (badges.length + 1)])
   }
 
@@ -57,7 +56,9 @@ function PlayerCard() {
           Earn a badge
         </button>
       </div>
-      {badges.length && ( // Bug 5 is still here
+      
+      {/* Bug 5 fixed here: using > 0 to make it a boolean */}
+      {badges.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2">
           {badges.map((b) => (
             <li key={b} className="rounded-full bg-white px-3 py-1 text-sm">
