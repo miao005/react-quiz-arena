@@ -13,7 +13,8 @@ Actually: 2 requests for questions.json appeared in the Network tab (both 200), 
 P2: B, because Vite's dev server serves index.html as a fallback for missing files, returning HTML with a 200 status. res.ok is true, so it doesn't throw; instead res.json() tries to parse the HTML and throws a SyntaxError. The catch block catches it and sets the status to 'error', rendering the error message.
 Actually: 2 requests appeared for question.json . The console showed a SyntaxError, and the page displayed "Could not load the questions."
 
-P3:
+P3: C, because the reducer's default case throws an Error when it receives an unknown action. Dispatching 'strat' falls through to default, which throws 'Unknown action: strat'. This unhandled error during dispatch causes React to unmount the component tree, leaving a blank page and logging the error to the console.
+Actually: I clicked Start, the page went completely blank, and the Console showed a red "Uncaught Error: Unknown action: strat".
 P4:
 P5:
 P6:
