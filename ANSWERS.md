@@ -31,7 +31,9 @@ Actually: I watched the timer count down, and it dropped by 2 seconds for every 
 P8: B, because useLocalStorage is a custom hook, and each component that calls it gets its own isolated state via useState. Updating the state in one component does not automatically notify or update the state in the other component.
 Actually: Adding a score in one component updated its own view, but the other component's view stayed exactly the same. The second component only showed the new score after I refreshed the page.
 
-P9:
+P9: C, because typing "Ana" triggers 3 state updates (one for each letter). Each state update causes FinishScreen and its child Leaderboard to re-render. Since StrictMode double-renders components in development, each keystroke produces 2 logs. 3 keystrokes × 2 renders = 6 times.
+Actually: I cleared the console and typed "Ana" (3 keystrokes), and exactly 6 "sorting" logs appeared.
+
 P10:
 
 ## Part C · Bug hunt
