@@ -19,7 +19,9 @@ Actually: I clicked Start, the page went completely blank, and the Console showe
 P4: A, because the selected answer is incorrect. In the optionClass function, the correct index hits the first condition (i === correct) and turns green. The selected wrong index hits the second condition (i === answer) and turns red. The remaining options hit the final return statement and fade out. The score updates to 0.
 Actually: The score went to 0 / 120. The HTML option turned red, the correct option turned green, and the other two faded out.
 
-P5:
+P5:P5: B, because state updates are asynchronous. When dispatch runs, React schedules a re-render but doesn't finish drawing the Next button immediately. The next line calls nextRef.current.focus(), but at that exact moment, nextRef.current is still null because the button hasn't been mounted yet. Calling focus() on null throws a TypeError in the console. The Next button still appears because the dispatch succeeded.
+Actually: I clicked an option. The Next button appeared, but it wasn't focused. The console showed a red error: "Cannot read properties of null (reading 'focus')".
+
 P6:
 P7:
 P8:
