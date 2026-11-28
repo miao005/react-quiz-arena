@@ -1,6 +1,5 @@
 import { useState } from 'react'
 
-// Bug 2 fixed: NameField is now outside PlayerCard
 function NameField({ name, setName }) {
   return (
     <input
@@ -19,7 +18,7 @@ function PlayerCard() {
 
   function giveBonus() {
     for (let i = 0; i < 5; i++) {
-      setXp(xp + 1) // Bug 3 is still here
+      setXp((prevXp) => prevXp + 1) // Bug 3 fixed here
     }
   }
 
@@ -37,7 +36,6 @@ function PlayerCard() {
         Bug hunt · Player card
       </p>
       
-      {/* Bug 2 fixed: passing name and setName as props */}
       <NameField name={name} setName={setName} />
       
       <p className="mt-3 text-lg">
@@ -46,7 +44,7 @@ function PlayerCard() {
       <div className="mt-3 flex gap-2">
         <button
           type="button"
-          onClick={giveBonus} // Bug 1 fixed
+          onClick={giveBonus} 
           className="cursor-pointer rounded-lg bg-amber-500 px-3 py-1 font-semibold text-white"
         >
           Bonus +5 XP

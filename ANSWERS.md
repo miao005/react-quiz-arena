@@ -46,6 +46,8 @@ Bug 1: I saw a blank page and the Console showed a "Too many re-renders" error. 
 Bug 2: The name box lost focus after typing every single letter. This happened because NameField was defined inside PlayerCard, so every re-render created a brand new component and React destroyed the old input. I fixed it by moving NameField outside PlayerCard and passing name and setName as props.
 
 
-Bug 3:
+Bug 3: Clicking the bonus button only added 1 XP instead of 5. This is the React snapshot trap: xp was the same stale value for all 5 loop iterations. I fixed it by using an updater function: setXp((prevXp) => prevXp + 1), so each call gets the newest value.
+
+
 Bug 4:
 Bug 5:
