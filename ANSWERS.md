@@ -1,0 +1,32 @@
+# React Quiz Arena: Answers
+
+Name: Kimjie D. Miao
+GitHub username: miao005
+
+## Part B · Predict, then run
+Write each answer BEFORE you run the code. Do not change an answer after you run it:
+a wrong prediction with a correct explanation of what really happened still earns 1 point.
+
+P1: B, because <App /> is wrapped in <StrictMode> in src/main.jsx, and StrictMode double-invokes effects in development, so the useEffect that fetches /questions.json runs twice on mount.
+Actually: 2 requests for questions.json appeared in the Network tab (both 200), confirming StrictMode's double-invoke.
+
+P2: B, because Vite's dev server serves index.html as a fallback for missing files, returning HTML with a 200 status. res.ok is true, so it doesn't throw; instead res.json() tries to parse the HTML and throws a SyntaxError. The catch block catches it and sets the status to 'error', rendering the error message.
+Actually: 2 requests appeared for question.json . The console showed a SyntaxError, and the page displayed "Could not load the questions."
+
+P3:
+P4:
+P5:
+P6:
+P7:
+P8:
+P9:
+P10:
+
+## Part C · Bug hunt
+For each bug: what you saw, why it happened, and how you fixed it.
+
+Bug 1:
+Bug 2:
+Bug 3:
+Bug 4:
+Bug 5:
