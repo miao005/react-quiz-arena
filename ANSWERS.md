@@ -49,5 +49,7 @@ Bug 2: The name box lost focus after typing every single letter. This happened b
 Bug 3: Clicking the bonus button only added 1 XP instead of 5. This is the React snapshot trap: xp was the same stale value for all 5 loop iterations. I fixed it by using an updater function: setXp((prevXp) => prevXp + 1), so each call gets the newest value.
 
 
-Bug 4:
+Bug 4: Badges didn't appear on screen until I clicked somewhere else. This happened because .push() mutates the existing array in place, so React saw the exact same array reference and skipped the re-render. I fixed it by creating a new array with the spread operator: setBadges([...badges, ...]).
+
+
 Bug 5:

@@ -18,13 +18,13 @@ function PlayerCard() {
 
   function giveBonus() {
     for (let i = 0; i < 5; i++) {
-      setXp((prevXp) => prevXp + 1) // Bug 3 fixed here
+      setXp((prevXp) => prevXp + 1) 
     }
   }
 
   function addBadge() {
-    badges.push('Badge ' + (badges.length + 1)) // Bug 4 is still here
-    setBadges(badges)
+    // Bug 4 fixed here: using spread operator to create a new array
+    setBadges([...badges, 'Badge ' + (badges.length + 1)])
   }
 
   let shownName = name
