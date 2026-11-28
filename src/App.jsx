@@ -36,6 +36,19 @@ function App() {
       }
     }
 
+    useEffect(() => {
+    function handleKeyDown(e) {
+      if (status !== 'active' || answer !== null) return
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        dispatch({ type: 'answer', option: parseInt(e.key) - 1 })
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [status, answer, dispatch])
+
     load()
     return () => {
       ignore = true

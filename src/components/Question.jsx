@@ -24,7 +24,7 @@ function Question({ question, answer, isLast, dispatch }) {
       </p>
       <h2 className="mb-5 text-xl font-semibold">{question.question}</h2>
       <div className="flex flex-col gap-3">
-        {question.options.map((option, i) => (
+                {question.options.map((option, i) => (
           <button
             key={option}
             type="button"
@@ -35,6 +35,7 @@ function Question({ question, answer, isLast, dispatch }) {
               optionClass(i, answer, question.answer)
             }
           >
+            <span className="mr-3 font-bold text-stone-400">{i + 1}.</span>
             {option}
           </button>
         ))}
